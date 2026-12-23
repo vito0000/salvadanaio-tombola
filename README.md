@@ -2,7 +2,17 @@
 
 # Il salvadanaio della tombola
 
-La tombola la giocate sul tavolo, con le cartelle vere. Questo sito tiene il conto dei soldi: quante cartelle ha preso ognuno, chi ha vinto cosa e, alla fine, **chi deve dare quanto a chi**. Così nessuno resta fuori perché non ha le monetine.
+**La tombola senza monetine e senza contanti.**
+
+A ogni tombolata è la stessa storia: chi non ha spiccioli, chi ha solo una banconota da 20, chi presta 50 centesimi e poi se li dimentica, il resto da fare a ogni partita e il mucchietto di monete da contare a ogni vincita.
+
+Questo sito toglie di mezzo le monete. La tombola resta quella vera, con cartelle, tabellone e numeri sul tavolo; al posto dei contanti c'è un salvadanaio sul telefono:
+
+- **per comprare le cartelle** basta un tocco: la spesa si scala dal tuo budget, senza spiccioli e senza resto;
+- **quando qualcuno vince**, il premio è già calcolato e gli arriva subito sul saldo;
+- **a fine serata** il sito ha fatto tutti i conti e dice a ognuno **a chi deve dare i soldi, o da chi li riceve, e quanto**.
+
+Invece di decine di monete che girano per tutta la sera, resta un solo giro di pagamenti alla fine, in contanti o con l'app che preferite.
 
 ![Schermate: inizio, acquisto delle cartelle, vincita, conti](docs/schermate.png)
 

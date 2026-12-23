@@ -122,7 +122,7 @@ function render(){
 const hero=()=>`<header class="hero">${tokens()}${logo("big")}<h1>Salvadanaio<br><span>della tombola</span></h1></header>`;
 function home(){
   const l=tables();
-  $("#app").innerHTML=hero()+`<main class="sheet"><p>La tombola la giocate sul tavolo, con le cartelle vere. Qui si tiene il conto dei soldi: chi vince, quanto, e alla fine chi deve dare a chi.</p>
+  $("#app").innerHTML=hero()+`<main class="sheet"><p><b>Basta monetine e contanti sul tavolo.</b> La tombola resta quella vera: cartelle e vincite le conta il sito, e alla fine dice a ognuno a chi deve dare i soldi e quanto.</p>
 <button class="btn main" data-do="create">Crea un tavolo</button><p class="or">Hai già un codice?</p>
 <div data-form><label for="h_code">Codice del tavolo</label><div class="row"><input id="h_code" class="grow" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn sm" style="min-height:54px" data-do="open">Vai</button></div></div>
 ${l.length?`<h2>I tuoi tavoli</h2><ul class="list tables">${l.map(x=>`<li><a href="/t/${esc(x.c)}"><span class="code">${esc(x.c)}</span><span class="grow soft">${new Date(x.d).toLocaleDateString("it-IT",{day:"numeric",month:"long"})}</span>Apri</a></li>`).join("")}</ul>`:""}

@@ -2,7 +2,7 @@
   "name": "salvadanaio-tombola",
   "version": "1.0.0",
   "private": true,
-  "description": "Tiene i conti della tombolata: cartelle, premi e alla fine chi deve dare quanto a chi.",
+  "description": "Basta monetine e contanti alla tombolata: ognuno gioca dal telefono con un budget e alla fine il sito dice chi deve dare quanto a chi.",
   "license": "MIT",
   "type": "module",
   "engines": { "node": ">=22" },
