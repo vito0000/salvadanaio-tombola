@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+# file locali, solo sul PC di chi pubblica
+METTI-ONLINE.bat
+pubblica.mjs
+_vecchi/

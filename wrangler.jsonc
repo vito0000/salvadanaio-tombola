@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "salvadanaio-tombola",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/ws/*"]
+  },
+  "durable_objects": { "bindings": [{ "name": "TAVOLO", "class_name": "Tavolo" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Tavolo"] }],
+  // Per indirizzo IP. Chi gioca nella stessa casa ha lo stesso IP, quindi il limite delle azioni è largo.
+  "ratelimits": [
+    { "name": "LIMITE_TAVOLI", "namespace_id": "7001", "simple": { "limit": 10, "period": 60 } },
+    { "name": "LIMITE_AZIONI", "namespace_id": "7002", "simple": { "limit": 1500, "period": 60 } }
+  ]
+}
