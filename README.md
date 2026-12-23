@@ -16,32 +16,88 @@ Invece di decine di monete che girano per tutta la sera, resta un solo giro di p
 
 ![Schermate: inizio, acquisto delle cartelle, vincita, conti](docs/schermate.png)
 
-## Come si usa
-
-1. Uno crea un tavolo e manda agli altri il link, il QR o il codice di 6 caratteri.
-2. Ognuno entra con nome, cellulare e budget. Il budget è solo un limite: nessuno versa niente.
-3. Si sceglie chi tiene il tabellone. Quella persona apre le partite, fissa il prezzo della cartella e assegna i premi.
-4. Si gioca con la tombola vera. Chi vince riceve la somma sul suo saldo; a pari merito si divide.
-5. In **Conti** ognuno legge a chi deve dare i soldi o da chi li riceve. Si paga una volta sola, a fine serata.
-
-Ogni tavolo è separato dagli altri e accoglie fino a 50 persone. Tra una partita e l'altra il tabellone può passare di mano.
+**Indice:** [Metterlo online](#metterlo-online) · [Come si usa](#come-si-usa) · [Come fa i conti](#come-fa-i-conti) · [Prima di usarlo](#prima-di-usarlo)
 
 ## Metterlo online
 
-Serve un account [Cloudflare](https://dash.cloudflare.com/sign-up); basta il piano gratuito, che ha dei limiti giornalieri di utilizzo.
+Serve un account Cloudflare, che ospita il sito. Basta il [piano gratuito](https://dash.cloudflare.com/sign-up): ha dei [limiti giornalieri](https://developers.cloudflare.com/workers/platform/limits/), larghi per delle tombolate tra amici. Scegli uno dei due modi.
+
+### Modo 1: con un pulsante, senza installare niente
+
+Serve anche un account GitHub.
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/vito0000/salvadanaio-tombola)
 
-Oppure dal terminale, con Node.js 22 o più recente:
+1. Premi il pulsante e accedi a Cloudflare.
+2. Collega il tuo account GitHub: Cloudflare ci crea una tua copia del progetto.
+3. Lascia le impostazioni proposte e conferma.
+4. Alla fine compare un indirizzo che termina con `workers.dev`: è il tuo sito.
 
-```sh
-git clone https://github.com/vito0000/salvadanaio-tombola.git
-cd salvadanaio-tombola
-npm install
-npm run deploy
-```
+### Modo 2: dal computer
 
-Per provarlo sul proprio computer: `npm run dev`.
+1. Installa [Node.js](https://nodejs.org), versione 22 o più recente.
+2. Scarica il progetto: in questa pagina premi **Code**, poi **Download ZIP**, ed estrai la cartella.
+3. Apri il terminale **dentro quella cartella**. Su Windows: aprila in Esplora file, scrivi `cmd` nella barra dell'indirizzo e premi Invio.
+4. Scrivi questi due comandi, uno alla volta:
+
+   ```sh
+   npm install
+   npm run deploy
+   ```
+
+5. La prima volta si apre il browser: accedi a Cloudflare e premi **Allow**. Se il terminale ti chiede di scegliere un nome per l'indirizzo `workers.dev`, scrivine uno a piacere.
+6. Quando finisce, il terminale mostra il link del sito, tipo `https://salvadanaio-tombola.tuonome.workers.dev`. Aprilo: se vedi il maialino, è fatta.
+
+### Dopo
+
+- **Provarlo solo sul tuo computer:** `npm run dev`, poi apri l'indirizzo che compare nel terminale.
+- **Cambiare il nome nell'indirizzo:** modifica `name` in `wrangler.jsonc` prima di pubblicare.
+- **Aggiornarlo:** modifica i file e rilancia `npm run deploy`. Tavoli e saldi restano.
+- **Toglierlo:** `npx wrangler delete`. Cancella anche tutti i tavoli.
+
+### Se qualcosa non va
+
+| Problema | Cosa fare |
+|---|---|
+| `npm` non è riconosciuto | Installa Node.js, poi chiudi e riapri il terminale |
+| Si è collegato all'account Cloudflare sbagliato | `npx wrangler logout`, poi di nuovo `npm run deploy` |
+| Il link non si apre subito | La prima volta può volerci qualche minuto |
+| Un telefono mostra la versione vecchia | Ricarica la pagina |
+
+## Come si usa
+
+Servono la tombola vera e un telefono a testa. Non c'è niente da installare.
+
+### Per cominciare
+
+1. Uno apre il sito e preme **Crea un tavolo**. Il tavolo ha un codice di 6 caratteri.
+2. Ognuno entra dal link, dal QR o scrivendo il codice, poi mette **nome, cellulare e budget**. Il budget è il massimo che vuoi giocarti: non versi niente.
+3. Decidete insieme **chi tiene il tabellone** e toccate il suo nome. Solo a quella persona compare la scheda **Cassa**.
+
+### A ogni partita
+
+| Chi tiene il tabellone | Tutti gli altri |
+|---|---|
+| In **Cassa** fissa il prezzo della cartella e preme **Apri la vendita** | In **Gioco** scelgono quante cartelle prendere e premono **Metti** |
+| Preme **Chiudi le vendite e gioca** ed estrae i numeri | Giocano con le cartelle vere |
+| Quando uno vince, preme **Assegna** e tocca il suo nome | Chi vince lo grida, poi vede la vincita sul telefono |
+
+- **Più vincitori con lo stesso numero:** si toccano tutti i nomi e il premio si divide.
+- **Premio dato per sbaglio:** *Annulla premio*, poi si riassegna.
+- **Soldi finiti:** *Ricarica*. Non cambia quanto devi: alla fine conta solo quanto hai vinto o perso.
+- **Qualcuno non ha il telefono:** chi gestisce lo aggiunge dalla Cassa e gli segna le cartelle.
+- **Cambio di mano:** finita la partita, il tabellone può restare alla stessa persona o passare a un'altra.
+
+Se non cambi le quote, il montepremi si divide così: terno 10%, quaterna 15%, cinquina 25%, tombola 50%. Si possono cambiare a ogni partita e aggiungere ambo e tombolino, purché facciano 100%.
+
+### A fine serata
+
+Aprite **Conti**. Ognuno trova la sua frase:
+
+- riquadro **rosa**, *"Finora devi dare 4,00 €"*: sotto c'è a chi;
+- riquadro **verde**, *"Finora devi ricevere 5,00 €"*: sotto c'è da chi.
+
+Pagate una volta sola, guardando il totale: somma già tutte le partite. Lo storico più in basso serve solo a vedere com'è andata ogni partita. Quando avete finito, chi gestisce può premere **Cancella tutto**.
 
 ## Come fa i conti
 
